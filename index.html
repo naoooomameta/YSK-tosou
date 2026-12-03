@@ -121,7 +121,7 @@ a{color:inherit;text-decoration:none}
 /* ============ HERO ============ */
 .hero{padding:150px 0 96px;position:relative}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(36px,4.8vw,60px);line-height:1.24;letter-spacing:.02em}
+.hero h1{font-size:clamp(28px,3.2vw,42px);line-height:1.3;letter-spacing:.01em}
 .hero h1 .em{color:var(--gold-d)}
 .hero-sub{margin-top:26px;font-size:17px;color:var(--ink2);max-width:46ch}
 .hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
@@ -215,6 +215,8 @@ a{color:inherit;text-decoration:none}
 .ptable .market{color:var(--muted);text-decoration:line-through;font-size:14px}
 .ptable .ysk{font-family:'Zen Old Mincho',serif;font-size:22px;color:var(--gold-d);font-weight:700;white-space:nowrap}
 .ptable tbody tr:last-child td,.ptable tbody tr:last-child th{border-bottom:none}
+.ptable .plain{color:var(--muted);font-size:13px}
+.ptable .ysk.small{font-family:inherit;font-size:14px;white-space:normal;color:var(--ink)}
 .pnote{font-size:13px;color:var(--muted);margin-top:16px}
 
 /* ============ VOICE ============ */
@@ -306,7 +308,9 @@ a{color:inherit;text-decoration:none}
   .mcta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
     font-weight:700;font-size:15px;letter-spacing:.04em;padding:14px 10px;border-radius:3px;
     box-shadow:0 10px 22px -14px rgba(24,42,64,.45)}
-  .mcta-tel{background:var(--gold);color:var(--ink)}
+  .mcta a{font-size:13.5px;padding:13px 6px;letter-spacing:.02em}
+  .mcta-line{background:var(--gold);color:var(--ink);flex:1.35}
+  .mcta-tel{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
   .mcta-form{background:var(--ink);color:#fff}
   /* バーの高さ分、コンテンツが隠れないよう余白を確保 */
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
@@ -346,7 +350,26 @@ a{color:inherit;text-decoration:none}
   .brandmark .tag{display:none}
   .hero{padding-top:128px}
   .cform .row2{grid-template-columns:1fr}
+  .ptable th,.ptable td{padding:14px 10px}
+  .ptable tbody th{width:40%;font-size:13.5px}
+  .ptable thead th{font-size:12px}
+  .ptable .market,.ptable .plain{font-size:12px}
+  .ptable .ysk{font-size:18px}
 }
+/* ---- 回遊導線・セクション末尾CTA ---- */
+.sec-cta{margin-top:22px}
+.sec-links{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:18px}
+.sec-links a{font-size:14px;font-weight:700;color:var(--blue-d);text-decoration:none;border-bottom:1px solid rgba(24,42,64,.25);padding-bottom:2px}
+.sec-links a:hover{border-bottom-color:var(--blue-d)}
+.sec-foot{margin-top:34px;text-align:center}
+.btn-ghost{background:transparent;color:var(--paper);border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.about-site{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.about-site figure{margin:0;border-radius:6px;overflow:hidden;border:1px solid var(--line);position:relative}
+.about-site img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.about-site figcaption{position:absolute;left:10px;bottom:10px;background:rgba(24,42,64,.82);color:var(--paper);font-size:11px;font-weight:700;letter-spacing:.06em;padding:5px 10px;border-radius:3px}
+.works-more .sub{margin-top:12px;font-size:13px;color:var(--muted)}
+
 /* focus visibility */
 a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
 </style>
@@ -367,13 +390,12 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <span class="tag">栃木・北関東の外壁・屋根塗装</span>
     </a>
     <nav class="nav" id="nav" aria-label="メインナビゲーション">
-      <a class="navlink" href="#about">ご案内</a>
-      <a class="navlink" href="area/">対応エリア</a>
-      <a class="navlink" href="roof/">屋根塗装</a>
-      <a class="navlink" href="#works">施工事例</a>
       <a class="navlink" href="#price">料金</a>
-      <a class="navlink" href="#column">読みもの</a>
-      <a class="navlink" href="business.html" style="font-size:12.5px;color:var(--muted)">事業者の方へ</a>
+      <a class="navlink" href="#works">施工事例</a>
+      <a class="navlink" href="roof/">屋根塗装</a>
+      <a class="navlink" href="area/">対応エリア</a>
+      <a class="navlink" href="aimitsumori/">相見積もりの方へ</a>
+      <a class="navlink" href="about/">夫婦について</a>
       <a class="navcta" href="#contact">無料で相談する</a>
     </nav>
     <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
@@ -390,11 +412,11 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
     <div class="hero-grid">
       <div class="hero-copy reveal">
         <span class="eyebrow">Fully in-house <span class="ja">完全自社施工</span></span>
-        <h1 class="disp">塗るのは、<br><span class="em">私たち夫婦です。</span></h1>
-        <p class="hero-sub">大手より、最低40%安い。下請けを通さず、浮いた分はそのままお客様へ。栃木から北関東・南東北へ伺います。</p>
+        <h1 class="disp">大手より最低40%安く。<br><span class="em">塗るのは、私たち夫婦。</span></h1>
+        <p class="hero-sub">下請けを通さないから、中間手数料は0円。見積もりも施工も、同じ二人が伺います。気になる外壁や屋根の写真を1枚送るだけで、無料で概算をお出しします。</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#contact">無料で相談する <span class="ar">→</span></a>
-          <a class="btn btn-line" href="#price">料金を見る</a>
+          <a class="btn btn-gold" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">写真1枚で無料概算（LINE） <span class="ar">→</span></a>
+          <a class="btn btn-line" href="#contact">フォームで相談する</a>
         </div>
         <div class="hero-meta">
           <div class="m"><b>120<small style="font-size:13px"> 件</small></b><span>累計施工</span></div>
@@ -417,84 +439,6 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
     <span class="lab">Service area</span>
     <span class="area">栃木・群馬・茨城・埼玉・福島 ─ 北関東・南東北</span>
     <span class="note">日光・宇都宮から片道1.5時間圏内は、出張費0円でお伺いします。</span>
-  </div>
-</section>
-
-<!-- ============ ABOUT ============ -->
-<section class="section" id="about">
-  <div class="wrap">
-    <div class="about-grid">
-      <div class="about-photo reveal">
-        <img src="images/work-01.jpg" alt="外壁塗装の作業風景" loading="lazy" decoding="async">
-        <span class="cap">施工中の現場にて</span>
-      </div>
-      <div class="about-body reveal">
-        <span class="eyebrow">About us <span class="ja">会社案内</span></span>
-        <h2 class="sec-title disp">見積もりも、施工も、<br>同じ二人。</h2>
-        <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
-        <p>はじめまして。栃木を拠点に、北関東・南東北で外壁・屋根の塗り替えをしている夫婦です。</p>
-        <p>下請けは使いません。見積もりから施工まで、現場に立つのはいつも私たち。営業担当も来ないので、話したことが、そのまま仕上がりに反映されます。</p>
-        <p>「知らない人が家に来る」という不安を、ゼロにしたい。一軒ずつ、自分たちの手で丁寧に塗っています。</p>
-        <div class="about-chips">
-          <div class="chip"><b>120件</b><span>累計施工</span></div>
-          <div class="chip"><b>保証書</b><span>工事後に発行</span></div>
-          <div class="chip"><b>多数</b><span>Googleクチコミ</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ ON-SITE ============ -->
-<section class="section tight onsite" id="onsite">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">On site <span class="ja">現場の様子</span></span>
-      <h2 class="sec-title disp">全部、自分たちの手で。</h2>
-      <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
-    </div>
-    <div class="onsite-grid reveal">
-      <figure><img src="images/gaiheki-hake.jpg" alt="外壁を刷毛で塗る作業" loading="lazy" decoding="async"><figcaption>外壁の刷毛塗り</figcaption></figure>
-      <figure><img src="images/site-01.jpg" alt="外壁をローラーで塗る作業" loading="lazy" decoding="async"><figcaption>外壁のローラー塗り</figcaption></figure>
-      <figure><img src="images/futaibu-tosou.jpg" alt="付帯部を塗装する作業" loading="lazy" decoding="async"><figcaption>付帯部の塗装</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section class="section tight" id="work">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Work <span class="ja">仕事</span></span>
-      <h2 class="sec-title disp">塗れるものは、ひと通り。</h2>
-      <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
-    </div>
-    <div class="serv-grid">
-      <article class="serv reveal">
-        <div class="ph"><img src="images/case01-after.jpg" alt="外壁塗装の施工例" loading="lazy" decoding="async"></div>
-        <div class="bd"><span class="lat">Wall</span><h3>外壁塗装</h3>
-          <p>ひび割れ・色あせ・チョーキングのサインが出たら塗り替えどき。30坪が目安です。</p>
-          <div class="price">目安 <b>100万円</b>〜</div></div>
-      </article>
-      <article class="serv reveal">
-        <div class="ph"><img src="images/case02-after.jpg" alt="屋根塗装の施工例" loading="lazy" decoding="async"></div>
-        <div class="bd"><span class="lat">Roof</span><h3>屋根塗装</h3>
-          <p>雨漏り対策に。築30年以上のお家からは「屋根だけ」のご依頼も多くいただきます。</p>
-          <div class="price">目安 <b>40万円</b>〜</div></div>
-      </article>
-      <article class="serv reveal">
-        <div class="ph"><img src="images/service-fence.jpg" alt="フェンス・付帯部塗装の施工例" loading="lazy" decoding="async"></div>
-        <div class="bd"><span class="lat">Parts</span><h3>フェンス・付帯部</h3>
-          <p>雨樋・シャッター・フェンスなどの付帯部も。外壁と同時施工なら、さらにお得に。</p>
-          <div class="price">同時施工で <b>割安</b></div></div>
-      </article>
-      <article class="serv reveal">
-        <div class="ph"><img src="images/service-small.jpg" alt="単品塗装の施工例" loading="lazy" decoding="async"></div>
-        <div class="bd"><span class="lat">Spot</span><h3>単品塗装</h3>
-          <p>「ここだけ気になっていた」も歓迎です。小さな箇所だけのご依頼も承ります。</p>
-          <div class="price">小さな箇所も <b>歓迎</b></div></div>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -528,41 +472,8 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
         <p>工事完了後に正式な保証書をお渡しします。万が一の不具合にも、責任をもって対応します。</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ WORKS ============ -->
-<section class="section" id="works">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Works <span class="ja">施工事例</span></span>
-      <h2 class="sec-title disp">ビフォー・アフター。</h2>
-      <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
-    </div>
-    <div class="works-grid">
-      <article class="work reveal">
-        <div class="ba">
-          <div class="ba-ph" style="grid-column:1/-1;aspect-ratio:2/1;display:flex;align-items:center;justify-content:center;background:var(--paper2);color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.1em">写真準備中</div>
-        </div>
-        <div class="wbd"><span class="t">外壁＋屋根 全体塗装</span><span class="a">宇都宮市</span></div>
-      </article>
-      <article class="work reveal">
-        <div class="ba">
-          <figure class="bef"><img src="images/case04-before.jpg" alt="施工前" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
-          <figure class="aft"><img src="images/case04-after.jpg" alt="施工後" loading="lazy" decoding="async"><figcaption>After</figcaption></figure>
-        </div>
-        <div class="wbd"><span class="t">外壁塗装</span><span class="a">日光市</span></div>
-      </article>
-      <article class="work reveal">
-        <div class="ba">
-          <figure class="bef"><img src="images/case07-before.jpg" alt="施工前" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
-          <figure class="aft"><img src="images/case07-after.jpg" alt="施工後" style="transform:rotate(90deg)" loading="lazy" decoding="async"><figcaption>After</figcaption></figure>
-        </div>
-        <div class="wbd"><span class="t">外壁＋屋根 全体塗装</span><span class="a">宇都宮市</span></div>
-      </article>
-    </div>
-    <div class="works-more">
-      <a class="btn btn-line" href="#contact">施工事例について相談する</a>
+    <div class="sec-foot reveal">
+      <a class="btn btn-ghost" href="aimitsumori/">大手さんの見積もりと比べたい方へ <span class="ar">→</span></a>
     </div>
   </div>
 </section>
@@ -584,11 +495,50 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
             <tr><th>外壁＋屋根（全体・30坪目安）</th><td class="market">150〜200万円</td><td class="ysk">100〜120万円</td></tr>
             <tr><th>外壁のみ（30坪目安）</th><td class="market">120万円前後</td><td class="ysk">80万円〜</td></tr>
             <tr><th>屋根のみ</th><td class="market">80万円前後</td><td class="ysk">40〜60万円</td></tr>
+            <tr><th>付帯部（雨樋・破風など）</th><td class="plain">別途見積が多い</td><td class="ysk small">同時施工で割安</td></tr>
+            <tr><th>単品塗装（ここだけ）</th><td class="plain">断られることも</td><td class="ysk small">小さな箇所も歓迎</td></tr>
           </tbody>
         </table>
-        <p class="pnote">※ いずれも概算です。写真を送っていただくだけで、無料で概算お見積もりをお出しできます。</p>
-        <p class="pnote" style="margin-top:10px"><a href="price/" style="color:var(--blue-d);font-weight:700">内訳・塗料グレード別の目安は料金ページへ →</a></p>
+        <p class="pnote">※ いずれも概算です。足場代込み。塗料グレードで変わります。</p>
+        <div class="sec-cta">
+          <a class="btn btn-gold" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">うちの家はいくら？ 写真で無料概算 <span class="ar">→</span></a>
+        </div>
+        <div class="sec-links">
+          <a href="price/">塗料グレード別の内訳を見る →</a>
+          <a href="roof/">屋根だけの料金を見る →</a>
+        </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section class="section" id="works">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Works <span class="ja">施工事例</span></span>
+      <h2 class="sec-title disp">ビフォー・アフター。</h2>
+      <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
+    </div>
+    <div class="works-grid">
+      <article class="work reveal">
+        <div class="ba">
+          <figure class="bef"><img src="images/case04-before.jpg" alt="施工前" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
+          <figure class="aft"><img src="images/case04-after.jpg" alt="施工後" loading="lazy" decoding="async"><figcaption>After</figcaption></figure>
+        </div>
+        <div class="wbd"><span class="t">外壁塗装</span><span class="a">日光市</span></div>
+      </article>
+      <article class="work reveal">
+        <div class="ba">
+          <figure class="bef"><img src="images/case07-before.jpg" alt="施工前" loading="lazy" decoding="async"><figcaption>Before</figcaption></figure>
+          <figure class="aft"><img src="images/case07-after.jpg" alt="施工後" style="transform:rotate(90deg)" loading="lazy" decoding="async"><figcaption>After</figcaption></figure>
+        </div>
+        <div class="wbd"><span class="t">外壁＋屋根 全体塗装</span><span class="a">宇都宮市</span></div>
+      </article>
+    </div>
+    <div class="works-more">
+      <a class="btn btn-line" href="area/">対応エリアを確認する</a>
+      <p class="sub">写真を送っていただければ、似た事例の仕上がりと概算をお伝えします。</p>
     </div>
   </div>
 </section>
@@ -622,38 +572,34 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
   </div>
 </section>
 
-<!-- ============ NOTE（読みもの） ============ -->
-<!--
-  このセクションの3枚のカードは、ページ読み込み時に note の最新記事へ自動で差し替わります
-  （netlify/functions/note-latest.js が note のRSSを取得 → 下の JS が iframe の src を更新）。
-  下に書いてある3記事は、取得に失敗したときの予備（フォールバック）です。
-  手で更新する必要はありませんが、予備を新しくしたいときは iframe の src 末尾（n〜で始まる記事キー）と title を差し替えてください。
-  記事キーは記事URL https://note.com/ysk_tosou/n/【ここ】 の部分です。
-  記事一覧：https://note.com/ysk_tosou
--->
-<section class="section tight column" id="column">
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Note <span class="ja">読みもの</span></span>
-      <h2 class="sec-title disp">ホームページに、<br>書ききれないこと。</h2>
-      <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
-      <p class="lead" style="margin-top:18px">なぜ安くできるのか。なぜ夫婦で始めたのか。なぜ栃木にこだわるのか。現場で感じていることを、noteに綴っています。</p>
-    </div>
-    <div class="column-grid">
-      <div class="post-embed reveal">
-        <iframe class="note-embed" src="https://note.com/embed/notes/n9ba78968f3f5" title="栃木から北関東へ。地域に根ざした塗装で、地元に恩返しを。（note）" loading="lazy" scrolling="no" height="200"></iframe>
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <img src="images/work-01.jpg" alt="外壁塗装の作業風景" loading="lazy" decoding="async">
+        <span class="cap">施工中の現場にて</span>
       </div>
-      <div class="post-embed reveal">
-        <iframe class="note-embed" src="https://note.com/embed/notes/n91a3ef30f15a" title="YSK塗装はなぜ安い？大手との価格差の理由と、安くても妥協しない施工へのこだわり（note）" loading="lazy" scrolling="no" height="200"></iframe>
+      <div class="about-body reveal">
+        <span class="eyebrow">About us <span class="ja">私たちについて</span></span>
+        <h2 class="sec-title disp">見積もりも、施工も、<br>同じ二人が伺います。</h2>
+        <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
+        <p>はじめまして。栃木を拠点に、北関東・南東北で外壁・屋根の塗り替えをしている夫婦です。</p>
+        <p>下請けは使いません。見積もりから施工まで、現場に立つのはいつも私たち。営業担当も来ないので、話したことが、そのまま仕上がりに反映されます。</p>
+        <p>「知らない人が家に来る」という不安を、ゼロにしたい。一軒ずつ、自分たちの手で丁寧に塗っています。</p>
+        <div class="about-chips">
+          <div class="chip"><b>120件</b><span>累計施工</span></div>
+          <div class="chip"><b>保証書</b><span>工事後に発行</span></div>
+          <div class="chip"><b>多数</b><span>Googleクチコミ</span></div>
+        </div>
+        <div class="about-site reveal">
+          <figure><img src="images/gaiheki-hake.jpg" alt="外壁を刷毛で塗る作業" loading="lazy" decoding="async"><figcaption>外壁の刷毛塗り</figcaption></figure>
+          <figure><img src="images/site-01.jpg" alt="外壁をローラーで塗る作業" loading="lazy" decoding="async"><figcaption>外壁のローラー塗り</figcaption></figure>
+        </div>
+        <div class="sec-links">
+          <a href="about/">夫婦で塗装屋を始めた理由 →</a>
+        </div>
       </div>
-      <div class="post-embed reveal">
-        <iframe class="note-embed" src="https://note.com/embed/notes/ne75b6580da56" title="YSK塗装の誕生秘話｜お客様にもっと寄り添いたい。その思いから始まった、夫婦二人の塗装屋さん（note）" loading="lazy" scrolling="no" height="200"></iframe>
-      </div>
-    </div>
-    <script async src="https://note.com/scripts/embed.js" charset="utf-8"></script>
-    <div class="column-more reveal">
-      <a class="btn btn-line" href="https://note.com/ysk_tosou" target="_blank" rel="noopener">noteで記事一覧を見る <span class="ar">→</span></a>
-      <p class="sub">新しい記事は、noteで随時更新しています。</p>
     </div>
   </div>
 </section>
@@ -710,6 +656,47 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
           <span class="mark" aria-hidden="true">A</span><p>お支払い方法・タイミングはご契約時にご相談ください。ご不明な点は見積もり時にお気軽にお尋ねください。</p>
         </div></div></div>
       </div>
+    </div>
+    <div class="sec-links reveal">
+      <a href="roof/">屋根だけ塗りたい方へ →</a>
+      <a href="aimitsumori/">相見積もり中の方へ →</a>
+      <a href="area/">対応エリアを確認する →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTE（読みもの） ============ -->
+<!--
+  このセクションの3枚のカードは、ページ読み込み時に note の最新記事へ自動で差し替わります
+  （netlify/functions/note-latest.js が note のRSSを取得 → 下の JS が iframe の src を更新）。
+  下に書いてある3記事は、取得に失敗したときの予備（フォールバック）です。
+  手で更新する必要はありませんが、予備を新しくしたいときは iframe の src 末尾（n〜で始まる記事キー）と title を差し替えてください。
+  記事キーは記事URL https://note.com/ysk_tosou/n/【ここ】 の部分です。
+  記事一覧：https://note.com/ysk_tosou
+-->
+<section class="section tight column" id="column">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Note <span class="ja">読みもの</span></span>
+      <h2 class="sec-title disp">ホームページに、<br>書ききれないこと。</h2>
+      <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
+      <p class="lead" style="margin-top:18px">なぜ安くできるのか。なぜ夫婦で始めたのか。なぜ栃木にこだわるのか。現場で感じていることを、noteに綴っています。</p>
+    </div>
+    <div class="column-grid">
+      <div class="post-embed reveal">
+        <iframe class="note-embed" src="https://note.com/embed/notes/n9ba78968f3f5" title="栃木から北関東へ。地域に根ざした塗装で、地元に恩返しを。（note）" loading="lazy" scrolling="no" height="200"></iframe>
+      </div>
+      <div class="post-embed reveal">
+        <iframe class="note-embed" src="https://note.com/embed/notes/n91a3ef30f15a" title="YSK塗装はなぜ安い？大手との価格差の理由と、安くても妥協しない施工へのこだわり（note）" loading="lazy" scrolling="no" height="200"></iframe>
+      </div>
+      <div class="post-embed reveal">
+        <iframe class="note-embed" src="https://note.com/embed/notes/ne75b6580da56" title="YSK塗装の誕生秘話｜お客様にもっと寄り添いたい。その思いから始まった、夫婦二人の塗装屋さん（note）" loading="lazy" scrolling="no" height="200"></iframe>
+      </div>
+    </div>
+    <script async src="https://note.com/scripts/embed.js" charset="utf-8"></script>
+    <div class="column-more reveal">
+      <a class="btn btn-line" href="https://note.com/ysk_tosou" target="_blank" rel="noopener">noteで記事一覧を見る <span class="ar">→</span></a>
+      <p class="sub">新しい記事は、noteで随時更新しています。</p>
     </div>
   </div>
 </section>
@@ -815,8 +802,9 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
 
 <!-- ============ MOBILE FIXED CTA ============ -->
 <div class="mcta" role="navigation" aria-label="お問い合わせメニュー">
+  <a class="mcta-line" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">写真で無料概算</a>
   <a class="mcta-tel" href="tel:09040041821">電話する</a>
-  <a class="mcta-form" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで相談</a>
+  <a class="mcta-form" href="#contact">フォーム</a>
 </div>
 
 <script>
