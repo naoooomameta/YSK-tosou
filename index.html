@@ -624,8 +624,10 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
 
 <!-- ============ NOTE（読みもの） ============ -->
 <!--
-  noteの記事を追加するときは、下の <div class="post-embed reveal"> ブロックを1つコピーして
-  iframe の src 末尾（n〜で始まる記事キー）と title を差し替えてください（新しい記事ほど上）。
+  このセクションの3枚のカードは、ページ読み込み時に note の最新記事へ自動で差し替わります
+  （netlify/functions/note-latest.js が note のRSSを取得 → 下の JS が iframe の src を更新）。
+  下に書いてある3記事は、取得に失敗したときの予備（フォールバック）です。
+  手で更新する必要はありませんが、予備を新しくしたいときは iframe の src 末尾（n〜で始まる記事キー）と title を差し替えてください。
   記事キーは記事URL https://note.com/ysk_tosou/n/【ここ】 の部分です。
   記事一覧：https://note.com/ysk_tosou
 -->
@@ -843,6 +845,26 @@ addEventListener('message',(e)=>{
     if(f.contentWindow===e.source){f.height=h;f.style.height=h+'px';}
   });
 });
+// note「読みもの」カードを最新記事へ差し替え（取得できなければHTMLの3記事をそのまま表示）
+(async()=>{
+  const frames=[...document.querySelectorAll('#column iframe.note-embed')];
+  if(!frames.length)return;
+  try{
+    const r=await fetch('/.netlify/functions/note-latest?limit='+frames.length,{cache:'default'});
+    if(!r.ok)return;
+    const items=((await r.json())||{}).items;
+    if(!Array.isArray(items)||!items.length)return;
+    items.slice(0,frames.length).forEach((it,i)=>{
+      if(!it||!/^n[0-9a-f]+$/.test(it.key||''))return;
+      const f=frames[i];
+      const src='https://note.com/embed/notes/'+it.key;
+      if(f.getAttribute('src')===src)return;
+      f.height=200;f.style.height='';
+      f.title=(it.title?it.title+'（note）':'noteの記事');
+      f.src=src;
+    });
+  }catch(_){/* フォールバック表示のまま */}
+})();
 // FAQ accordion
 document.querySelectorAll('.faq-item').forEach(item=>{
   const q=item.querySelector('.faq-q');
