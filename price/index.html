@@ -304,7 +304,9 @@ a{color:inherit;text-decoration:none}
   .mcta a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
     font-weight:700;font-size:15px;letter-spacing:.04em;padding:14px 10px;border-radius:3px;
     box-shadow:0 10px 22px -14px rgba(24,42,64,.45)}
-  .mcta-tel{background:var(--gold);color:var(--ink)}
+  .mcta a{font-size:13.5px;padding:13px 6px;letter-spacing:.02em}
+  .mcta-line{background:var(--gold);color:var(--ink);flex:1.35}
+  .mcta-tel{background:var(--paper);color:var(--ink);border:1.5px solid var(--ink)}
   .mcta-form{background:var(--ink);color:#fff}
   /* バーの高さ分、コンテンツが隠れないよう余白を確保 */
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
@@ -345,6 +347,14 @@ a{color:inherit;text-decoration:none}
   .hero{padding-top:128px}
   .cform .row2{grid-template-columns:1fr}
 }
+/* ---- 関連ページ ---- */
+.related{padding:0 0 64px}
+.related .lab{font-family:'Jost',sans-serif;letter-spacing:.2em;font-size:12px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;display:block}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related-grid a{display:block;padding:18px 18px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none;font-size:15px}
+.related-grid a span{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:4px}
+@media(max-width:768px){.related-grid{grid-template-columns:1fr}}
+
 /* focus visibility */
 a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
 
@@ -485,13 +495,12 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <span class="tag">栃木・北関東の外壁・屋根塗装</span>
     </a>
     <nav class="nav" id="nav" aria-label="メインナビゲーション">
-      <a class="navlink" href="/about/">会社紹介</a>
-      <a class="navlink" href="/area/">対応エリア</a>
-      <a class="navlink" href="/roof/">屋根塗装</a>
       <a class="navlink" href="/price/">料金</a>
       <a class="navlink" href="/#works">施工事例</a>
-      <a class="navlink" href="/#column">読みもの</a>
-      <a class="navlink" href="/business.html" style="font-size:12.5px;color:var(--muted)">事業者の方へ</a>
+      <a class="navlink" href="/roof/">屋根塗装</a>
+      <a class="navlink" href="/area/">対応エリア</a>
+      <a class="navlink" href="/aimitsumori/">相見積もりの方へ</a>
+      <a class="navlink" href="/about/">夫婦について</a>
       <a class="navcta" href="#contact">無料で相談する</a>
     </nav>
     <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
@@ -681,6 +690,18 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
   </div>
 </section>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "見積もりは本当に無料ですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、お見積もり・現地調査・出張費はすべて無料です。見積もり後に断っていただいても、費用は一切かかりません。"}}, {"@type": "Question", "name": "足場代は料金に含まれていますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、掲載している目安料金には足場代を含んでいます。追加費用が発生する場合は、必ず事前にご説明します。"}}, {"@type": "Question", "name": "工事中、家にいる必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ、外部の工事のためお留守でも施工できます。ご在宅の必要がある工程は事前にお伝えします。"}}, {"@type": "Question", "name": "工期はどれくらいかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "外壁＋屋根の全体塗装で、天候にもよりますが2〜3週間が目安です。屋根のみの場合はより短くなります。"}}, {"@type": "Question", "name": "相見積もりの途中でも相談できますか？", "acceptedAnswer": {"@type": "Answer", "text": "もちろんです。他社のお見積もりをお持ちいただければ、塗り回数・塗布面積・塗料名・保証の違いをその場でご説明します。"}}, {"@type": "Question", "name": "支払い方法は選べますか？", "acceptedAnswer": {"@type": "Answer", "text": "お支払い方法・タイミングはご契約時にご相談ください。ご不明な点は見積もり時にお気軽にお尋ねください。"}}, {"@type": "Question", "name": "写真だけで概算は出せますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。外壁全体と気になる箇所の写真をLINEで送っていただければ、概算をお伝えします。正式なお見積もりは現地調査のうえでお出しします。"}}]}</script>
+<!-- ============ 関連ページ ============ -->
+<section class="related" aria-label="関連ページ">
+  <div class="wrap">
+    <span class="lab">Next <span class="ja">あわせて読む</span></span>
+    <div class="related-grid">
+      <a href="/roof/">屋根だけの料金<span>→ 見る</span></a>
+      <a href="/aimitsumori/">相見積もり中の方へ<span>→ 見る</span></a>
+      <a href="/#works">施工事例<span>→ 見る</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="section contact" id="contact">
   <div class="wrap">
     <div class="sec-head reveal">
@@ -758,8 +779,9 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
   </div>
 </footer>
 <div class="mcta" role="navigation" aria-label="お問い合わせメニュー">
+  <a class="mcta-line" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">写真で無料概算</a>
   <a class="mcta-tel" href="tel:09040041821">電話する</a>
-  <a class="mcta-form" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで相談</a>
+  <a class="mcta-form" href="#contact">フォーム</a>
 </div>
 <script>
 const hdr=document.getElementById('hdr');

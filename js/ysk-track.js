@@ -16,7 +16,8 @@
     AW_LABEL_LEAD: '3oT3CIGf77sdEJ2x_uhD',  // Google広告CV：問い合わせフォーム送信（サンクス到達）
     AW_LABEL_TEL: 'zXIgCISf77sdEJ2x_uhD',   // Google広告CV：電話番号タップ
     AW_LABEL_LINE: 'UtYwCIef77sdEJ2x_uhD',  // Google広告CV：LINEボタンタップ
-    META_PIXEL: '1685592229128625'   // Metaピクセル（YSK塗装）
+    META_PIXEL: '1685592229128625',  // Metaピクセル（YSK塗装）
+    CLARITY_ID: ''                   // Microsoft Clarity（例 'abcdefghij'）。空なら読み込まない
   };
   window.YSK_TRACK = CFG;
 
@@ -40,6 +41,15 @@
   function awConv(label) {
     if (!CFG.AW_ID || !label) return;
     gtag('event', 'conversion', { send_to: CFG.AW_ID + '/' + label });
+  }
+
+  /* ---------- Microsoft Clarity（ヒートマップ・録画） ---------- */
+  if (CFG.CLARITY_ID) {
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', CFG.CLARITY_ID);
   }
 
   /* ---------- Meta ピクセル ---------- */
