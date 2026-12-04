@@ -359,7 +359,6 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
         <p class="hero-sub">大手の見積書、そのままお持ちください。<b>同じ工事内容で、いくら変わるか</b>お見せします。見積もり・出張費は無料。比べたうえで、断っていただいてOKです。</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#contact">無料で相見積もりする <span class="ar">→</span></a>
-          <a class="btn btn-green" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで見積書を送る</a>
         </div>
         <p class="hero-note">お電話でも：<a href="tel:09040041821" style="font-weight:700;color:var(--ink)">090-4004-1821</a>（9:00〜18:00）</p>
         <div class="hero-meta">
@@ -370,7 +369,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       </div>
       <div class="hero-art reveal">
         <div class="goldblock"></div>
-        <div class="frame"><img src="../images/hero-couple.jpg" alt="YSK塗装の夫婦"></div>
+        <div class="frame"><img src="../images/work-hero.jpg" alt="外壁・屋根塗装の作業風景" width="900" height="1200" fetchpriority="high" decoding="async"></div>
         <span class="vlabel">YSK&nbsp;PAINTING</span>
       </div>
     </div>
@@ -460,10 +459,9 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
     </div>
     <div class="ctabox reveal" style="margin-top:44px">
       <p class="t">大手の見積書、お持ちください。<br>同じ内容で、いくらになるかお答えします。</p>
-      <p class="s">見積書をLINEで撮って送るだけでもOK。もちろん無料です。</p>
+      <p class="s">見積書を写真に撮ってフォームから送るだけでもOK。もちろん無料です。</p>
       <div class="btns">
         <a class="btn btn-gold" href="#contact">フォームで相談する <span class="ar">→</span></a>
-        <a class="btn btn-green" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで見積書を送る</a>
       </div>
       <p class="tel-note">お電話なら <b><a href="tel:09040041821" style="color:inherit">090-4004-1821</a></b>（9:00〜18:00）</p>
     </div>
@@ -575,8 +573,8 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       </div>
       <div class="flow-item reveal">
         <div class="no"></div>
-        <div><h3>電話・LINE・フォームでご連絡</h3>
-        <p>見積書やお家の写真は、LINEで撮って送っていただくのが一番ラクです。「相見積もりしたい」の一言だけでも大丈夫です。</p></div>
+        <div><h3>電話・フォームでご連絡</h3>
+        <p>見積書やお家の写真は、フォームから添付して送っていただけます。「相見積もりしたい」の一言だけでも大丈夫です。</p></div>
       </div>
       <div class="flow-item reveal">
         <div class="no"></div>
@@ -594,7 +592,6 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <p class="s">見積もり・現地調査・出張費すべて無料。断ってもOKです。</p>
       <div class="btns">
         <a class="btn btn-gold" href="#contact">フォームで相談する <span class="ar">→</span></a>
-        <a class="btn btn-green" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで相談する</a>
       </div>
       <p class="tel-note">お電話なら <b><a href="tel:09040041821" style="color:inherit">090-4004-1821</a></b>（9:00〜18:00）</p>
     </div>
@@ -673,7 +670,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <span class="eyebrow">Contact <span class="ja">無料相見積もり</span></span>
       <h2 class="sec-title disp">まずは、比べてみて<br>ください。</h2>
       <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
-      <p class="lead" style="margin-top:18px">見積もり・現地調査・出張費は無料。断っていただいてもOKです。下のフォーム（またはお電話・LINE）から、お気軽にご連絡ください。</p>
+      <p class="lead" style="margin-top:18px">見積もり・現地調査・出張費は無料。断っていただいてもOKです。下のフォーム（またはお電話）から、お気軽にご連絡ください。</p>
     </div>
     <div class="contact-grid">
       <div class="reveal">
@@ -726,9 +723,8 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
           </dl>
         </div>
         <div class="contact-alt">
-          <p>お電話・LINEでも受け付けています。他社の見積書やお家の写真は、LINEで送っていただくとスムーズです。</p>
+          <p>お電話でも受け付けています（9:00〜18:00）。他社の見積書は、フォームの写真添付からお送りいただけます。</p>
           <a class="btn btn-line" href="tel:09040041821">電話する</a>
-          <a class="btn btn-green" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで相談</a>
         </div>
       </div>
     </div>
@@ -797,7 +793,7 @@ if(cform){
       await fetch(GAS_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body:new FormData(cform)});
       window.location.href='/thanks.html';
     }catch(err){
-      status.textContent='送信に失敗しました。お手数ですが、お電話・LINEでご連絡ください。';
+      status.textContent='送信に失敗しました。お手数ですが、お電話でご連絡ください。';
       status.classList.add('ng'); btn.disabled=false; btn.innerHTML=label;
     }
   });
