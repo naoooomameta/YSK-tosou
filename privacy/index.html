@@ -513,7 +513,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <p>YSK塗装（以下「当店」）は、お客様の個人情報の重要性を認識し、個人情報の保護に関する法律その他の関係法令を遵守し、以下の方針に基づいて個人情報を取り扱います。</p>
 
       <h2>1. 取得する情報</h2>
-      <p>当店は、お問い合わせフォーム・お電話・LINEを通じて、次の情報を取得することがあります。</p>
+      <p>当店は、お問い合わせフォーム・お電話を通じて、次の情報を取得することがあります。</p>
       <ul>
         <li>お名前、電話番号、メールアドレス</li>
         <li>お住まいの市区町村、建物の所在地・状態に関する情報（現地調査・お見積もりに必要な範囲）</li>
@@ -544,7 +544,6 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
         <li><b>Google アナリティクス / Google 広告</b>（Google LLC）：アクセス解析および広告の効果測定。データの取り扱いは<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>をご確認ください。無効化は<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>から行えます。</li>
         <li><b>Meta ピクセル</b>（Meta Platforms, Inc.）：Facebook・Instagram 広告の効果測定。詳細は<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta のプライバシーポリシー</a>をご確認ください。</li>
         <li><b>Google スプレッドシート</b>（Google LLC）：お問い合わせフォームの送信内容の保管。</li>
-        <li><b>LINE</b>（LINEヤフー株式会社）：LINE でのご相談対応。LINE 上でのやり取りは<a href="https://line.me/ja/terms/policy/" target="_blank" rel="noopener">LINE のプライバシーポリシー</a>が適用されます。</li>
       </ul>
       <p>ブラウザの設定で Cookie を無効にすることができますが、その場合、当サイトの一部機能が利用できないことがあります。</p>
 
@@ -596,7 +595,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
 </footer>
 <div class="mcta" role="navigation" aria-label="お問い合わせメニュー">
   <a class="mcta-tel" href="tel:09040041821">電話する</a>
-  <a class="mcta-form" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで相談</a>
+  <a class="mcta-form" href="#contact">フォームで相談</a>
 </div>
 <script>
 const hdr=document.getElementById('hdr');
@@ -636,7 +635,7 @@ if(cform){
       await fetch(GAS_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body:new FormData(cform)});
       window.location.href='/thanks.html';
     }catch(err){
-      status.textContent='送信に失敗しました。お手数ですが、お電話・LINEでご連絡ください。';
+      status.textContent='送信に失敗しました。お手数ですが、お電話でご連絡ください。';
       status.classList.add('ng'); btn.disabled=false; btn.innerHTML='この内容で送信する <span class="ar">→</span>';
     }
   });

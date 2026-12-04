@@ -518,13 +518,12 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
         <p class="hero-sub">日光市を拠点に、栃木県全域・北関東・福島へ伺います。下請けを通さず、見積もりから施工まで夫婦で担当。中間手数料0円で、大手より最低40%安く塗り替えます。</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="#contact">無料で相談する <span class="ar">→</span></a>
-          <a class="btn btn-line" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで相談</a>
         </div>
         <div class="hero-meta"><div class="m"><b>120<small style="font-size:13px"> 件</small></b><span>累計施工</span></div><div class="m"><b>40<small style="font-size:13px"> % 安</small></b><span>大手相場との差</span></div><div class="m"><b>0<small style="font-size:13px"> 円</small></b><span>中間手数料</span></div></div>
       </div>
       <div class="hero-art reveal">
         <div class="goldblock"></div>
-        <div class="frame"><img src="/images/hero-couple.jpg" alt="YSK塗装の夫婦" fetchpriority="high" decoding="async"></div>
+        <div class="frame"><img src="/images/work-hero.jpg" alt="外壁・屋根塗装の作業風景" width="900" height="1200" fetchpriority="high" decoding="async"></div>
         <span class="vlabel">YSK&nbsp;PAINTING</span>
       </div>
     </div>
@@ -729,7 +728,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <span class="eyebrow">Contact <span class="ja">お問い合わせ</span></span>
       <h2 class="sec-title disp">まずは、話を<br>聞かせてください。</h2>
       <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
-      <p class="lead" style="margin-top:18px">見積もり・出張費は無料。断っていただいてもOKです。下のフォーム（またはお電話・LINE）から、お気軽にご連絡ください。ご家族での相談も、屋根だけのご依頼も歓迎です。</p>
+      <p class="lead" style="margin-top:18px">見積もり・出張費は無料。断っていただいてもOKです。下のフォーム（またはお電話）から、お気軽にご連絡ください。ご家族での相談も、屋根だけのご依頼も歓迎です。</p>
     </div>
     <div class="contact-grid">
       <div class="reveal">
@@ -763,9 +762,8 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
           </dl>
         </div>
         <div class="contact-alt">
-          <p>お電話・LINEでも受け付けています。写真はLINEで送っていただくとスムーズです。</p>
+          <p>お電話でも受け付けています（9:00〜18:00）。</p>
           <a class="btn btn-line" href="tel:09040041821">電話する</a>
-          <a class="btn btn-line" href="https://lin.ee/VBTRgQ0" target="_blank" rel="noopener">LINEで相談</a>
         </div>
       </div>
     </div>
@@ -841,7 +839,7 @@ if(cform){
       await fetch(GAS_ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body:new FormData(cform)});
       window.location.href='/thanks.html';
     }catch(err){
-      status.textContent='送信に失敗しました。お手数ですが、お電話・LINEでご連絡ください。';
+      status.textContent='送信に失敗しました。お手数ですが、お電話でご連絡ください。';
       status.classList.add('ng'); btn.disabled=false; btn.innerHTML='この内容で送信する <span class="ar">→</span>';
     }
   });
