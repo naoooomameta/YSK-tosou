@@ -226,6 +226,13 @@ a{color:inherit;text-decoration:none}
 .voice p{font-size:14px;color:var(--ink2);line-height:1.85}
 .voice .who{margin-top:16px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
 .voice-note{text-align:center;margin-top:30px;font-size:13px;color:var(--muted)}
+.greview{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:30px auto 0;padding:16px 22px;max-width:520px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}
+.greview-stars{color:var(--gold);letter-spacing:.08em;font-size:18px}
+.greview-score{font-family:'Jost',sans-serif;font-weight:600;font-size:22px}
+.greview-meta{font-size:14px;color:var(--muted)}
+.greview-link{font-size:13px;font-weight:700;color:var(--blue-d);border-bottom:1px solid rgba(24,42,64,.25)}
+.greview:hover .greview-link{border-bottom-color:var(--blue-d)}
+a.chip{text-decoration:none;color:inherit}
 
 /* ============ NOTE (読みもの) ============ */
 .column{background:var(--paper2)}
@@ -566,7 +573,13 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
         <div class="who">― 屋根・外壁塗装のお客様</div>
       </blockquote>
     </div>
-    <p class="voice-note">Googleのクチコミにも、多数の評価をいただいています。</p>
+    <!-- Googleクチコミ：件数・評価は手動更新（2026/12時点 5.0／9件） -->
+    <a class="greview reveal" href="https://search.google.com/local/reviews?placeid=ChIJvdFecZV1H2ARuenhHKnupU8" target="_blank" rel="noopener">
+      <span class="greview-stars" aria-label="5つ星">★★★★★</span>
+      <span class="greview-score">5.0</span>
+      <span class="greview-meta">Googleクチコミ 9件</span>
+      <span class="greview-link">クチコミを読む →</span>
+    </a>
   </div>
 </section>
 
@@ -588,7 +601,7 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
         <div class="about-chips">
           <div class="chip"><b>120件</b><span>累計施工</span></div>
           <div class="chip"><b>保証書</b><span>工事後に発行</span></div>
-          <div class="chip"><b>多数</b><span>Googleクチコミ</span></div>
+          <a class="chip" href="https://search.google.com/local/reviews?placeid=ChIJvdFecZV1H2ARuenhHKnupU8" target="_blank" rel="noopener"><b>5.0</b><span>Googleクチコミ 9件</span></a>
         </div>
         <div class="about-site reveal">
           <figure><img src="images/gaiheki-hake.jpg" alt="外壁を刷毛で塗る作業" loading="lazy" decoding="async"><figcaption>外壁の刷毛塗り</figcaption></figure>
