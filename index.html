@@ -225,6 +225,11 @@ a{color:inherit;text-decoration:none}
 .voice .q{font-family:'Zen Old Mincho',serif;font-size:46px;color:var(--gold);line-height:.6;height:24px}
 .voice p{font-size:14px;color:var(--ink2);line-height:1.85}
 .voice .who{margin-top:16px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.greview-summary{display:block;max-width:420px;margin:0 auto 28px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:6px}
+.greview-summary img{width:100%;height:auto;display:block}
+.voice-grid.voice-imgs{grid-template-columns:1fr;max-width:760px;margin:0 auto;gap:16px}
+.voice-img{margin:0;padding:18px 18px 14px;background:#fff}
+.voice-img img{width:100%;height:auto;display:block}
 .voice-note{text-align:center;margin-top:30px;font-size:13px;color:var(--muted)}
 .greview{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;margin:30px auto 0;padding:16px 22px;max-width:520px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);text-decoration:none}
 .greview-stars{color:var(--gold);letter-spacing:.08em;font-size:18px}
@@ -556,30 +561,18 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <h2 class="sec-title disp">「また、お願いしたい。」</h2>
       <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
     </div>
-    <div class="voice-grid">
-      <blockquote class="voice reveal">
-        <div class="q">“</div>
-        <p>色味やツヤのバランスが美しく、ムラのない均一な仕上がりでした。事前の説明も分かりやすく、終始安心してお任せできました。</p>
-        <div class="who">― N.O 様</div>
-      </blockquote>
-      <blockquote class="voice reveal">
-        <div class="q">“</div>
-        <p>色々な業者で見積もりを取りましたが、値段も仕上がりも大変満足です。お人柄も良く、気持ちの良い取引をさせてもらいました。</p>
-        <div class="who">― 栃木県内 / 紹介のお客様</div>
-      </blockquote>
-      <blockquote class="voice reveal">
-        <div class="q">“</div>
-        <p>時期や費用、色合いまで親身に相談に乗っていただき、素敵な外壁になりました。また何かあればお願いしたいです。</p>
-        <div class="who">― 屋根・外壁塗装のお客様</div>
-      </blockquote>
-    </div>
-    <!-- Googleクチコミ：件数・評価は手動更新（2026/12時点 5.0／9件） -->
-    <a class="greview reveal" href="https://search.google.com/local/reviews?placeid=ChIJvdFecZV1H2ARuenhHKnupU8" target="_blank" rel="noopener">
-      <span class="greview-stars" aria-label="5つ星">★★★★★</span>
-      <span class="greview-score">5.0</span>
-      <span class="greview-meta">Googleクチコミ 9件</span>
-      <span class="greview-link">クチコミを読む →</span>
+    <!-- Googleクチコミの実際の投稿（画像）。評価・件数は手動更新（2026/12時点 5.0／9件） -->
+    <a class="greview-summary reveal" href="https://search.google.com/local/reviews?placeid=ChIJvdFecZV1H2ARuenhHKnupU8" target="_blank" rel="noopener">
+      <img src="images/greview-summary.png" alt="Googleクチコミ 評価5.0・9件" width="760" height="239" loading="lazy" decoding="async">
     </a>
+    <div class="voice-grid voice-imgs">
+      <figure class="voice voice-img reveal"><img src="images/greview-01.png" alt="Googleクチコミ：値段も仕上がりも大変満足しています" width="900" height="301" loading="lazy" decoding="async"></figure>
+      <figure class="voice voice-img reveal"><img src="images/greview-02.png" alt="Googleクチコミ：親身に相談に乗って頂けて、素敵な外壁になって大変満足です" width="900" height="235" loading="lazy" decoding="async"></figure>
+      <figure class="voice voice-img reveal"><img src="images/greview-03.png" alt="Googleクチコミ：丁寧に対応して下さり、また何かあればお願いしたいです" width="900" height="332" loading="lazy" decoding="async"></figure>
+    </div>
+    <div class="sec-links reveal" style="justify-content:center">
+      <a href="https://search.google.com/local/reviews?placeid=ChIJvdFecZV1H2ARuenhHKnupU8" target="_blank" rel="noopener">Googleですべてのクチコミを読む →</a>
+    </div>
   </div>
 </section>
 
