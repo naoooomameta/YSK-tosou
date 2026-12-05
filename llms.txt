@@ -23,6 +23,7 @@
 - [対応エリア一覧](https://ysk-tosou.com/area/): 栃木県全域と北関東・南東北の対応範囲、出張費の条件
 - [日光市の外壁塗装](https://ysk-tosou.com/area/nikko/): 日光市の施工事例、気候（凍害・紫外線）と塗装の注意点、料金目安
 - [鹿沼市の外壁塗装](https://ysk-tosou.com/area/kanuma/): 鹿沼市の施工事例と料金目安
+- [宇都宮市の外壁塗装](https://ysk-tosou.com/area/utsunomiya/): 宇都宮市の施工事例・料金目安と、他社見積もりとの比較方法
 - [県北エリアの外壁塗装](https://ysk-tosou.com/area/kenpoku/): 那須塩原・大田原・矢板・さくら・真岡の対応と料金目安
 - [料金・費用内訳](https://ysk-tosou.com/price/): 費用の内訳、塗料グレード別の耐用年数と価格、追加費用が出るケース、見積書の見方
 - [屋根塗装](https://ysk-tosou.com/roof/): 塗装・カバー工法・葺き替えの判断基準、屋根材別の工程、屋根のみの料金
