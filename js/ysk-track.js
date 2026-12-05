@@ -8,6 +8,12 @@
      InitiateCheckout  … フォームへのCTAタップ（マイクロCV）
      Contact           … 電話タップ / LINEタップ
      Lead              … /thanks.html 到達（本命CV・この1本のみ）
+
+   成約データ連携（Google広告）
+     - 広告着地時の gclid/gbraid/wbraid を90日保持し、フォーム送信時に
+       hidden項目「広告クリックID」＋ご相談内容の末尾に付記して送る
+     - Lead時に入力メール・電話を user_data として渡す（拡張コンバージョン／リード）
+     → 成約した案件を、問い合わせ時の連絡先 or クリックIDでオフラインCVとして返せる
    ===================================================================== */
 (function () {
   var CFG = {
@@ -33,8 +39,86 @@
     document.head.appendChild(s);
     gtag('js', new Date());
     if (CFG.GA4_ID) gtag('config', CFG.GA4_ID);
-    if (CFG.AW_ID) gtag('config', CFG.AW_ID);
+    // allow_enhanced_conversions: フォーム入力の連絡先（ハッシュ化）でCVを照合する拡張コンバージョン
+    if (CFG.AW_ID) gtag('config', CFG.AW_ID, { allow_enhanced_conversions: true });
   }
+
+  /* ---------- 広告クリックID（gclid / gbraid / wbraid）の保持 ----------
+     広告から着地したときのIDを90日保持し、フォーム送信時に一緒に送る。
+     後で「成約」をオフラインCVとしてGoogle広告に返すときの照合キーになる。 */
+  var CLICK_STORE = 'ysk_click', CLICK_TTL = 90 * 24 * 60 * 60 * 1000;
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  (function saveClick() {
+    var p; try { p = new URLSearchParams(location.search); } catch (e) { return; }
+    var rec = {}, hit = false;
+    ['gclid', 'gbraid', 'wbraid'].forEach(function (k) {
+      var v = p.get(k); if (v) { rec[k] = v; hit = true; }
+    });
+    if (!hit) return;
+    rec.ts = Date.now();
+    rec.lp = location.pathname;
+    lsSet(CLICK_STORE, JSON.stringify(rec));
+  })();
+  function getClick() {
+    var raw = lsGet(CLICK_STORE); if (!raw) return null;
+    try {
+      var rec = JSON.parse(raw);
+      if (!rec.ts || Date.now() - rec.ts > CLICK_TTL) return null;
+      return rec;
+    } catch (e) { return null; }
+  }
+  // 照合用の1行文字列（例 "gclid:xxxx / 2026-12-05 / lp:/lp/"）。広告経由でなければ空文字
+  function clickIdText() {
+    var c = getClick(); if (!c) return '';
+    var id = c.gclid ? 'gclid:' + c.gclid : c.gbraid ? 'gbraid:' + c.gbraid : 'wbraid:' + c.wbraid;
+    var d = new Date(c.ts);
+    var ymd = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+    return id + ' / ' + ymd + ' / lp:' + (c.lp || '');
+  }
+  CFG.getClick = getClick;
+  CFG.clickIdText = clickIdText;
+
+  /* ---------- フォーム送信時：クリックIDの添付＋拡張CV用の連絡先を一時保存 ----------
+     document のキャプチャで、各ページのフォーム処理（FormData化）より先に動く。 */
+  var UD_STORE = 'ysk_ud';
+  function normPhone(v) {
+    var d = String(v || '').replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+      .replace(/[^\d+]/g, '');
+    if (!d) return '';
+    if (d.charAt(0) === '+') return d;
+    if (d.indexOf('81') === 0 && d.length >= 11) return '+' + d;
+    if (d.charAt(0) === '0') return '+81' + d.slice(1);
+    return '';
+  }
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM') return;
+    // 1) クリックID：FormData送信のフォーム（公式サイト・見積ページ）は hidden 項目で添付
+    var txt = clickIdText();
+    if (txt) {
+      var h = f.querySelector('input[name="広告クリックID"]');
+      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = '広告クリックID'; f.appendChild(h); }
+      h.value = txt;
+      // 受信側（GAS）の列追加なしでも確実に残るよう、ご相談内容の末尾にも付記する
+      // （LPのように独自にJSON化するフォームもこの値を読むため、ここで追記すれば全フォームに効く）
+      var ta = f.querySelector('textarea');
+      if (ta && String(ta.value).indexOf('【広告クリックID】') === -1) {
+        ta.value = (ta.value ? ta.value + '\n\n' : '') + '【広告クリックID】' + txt;
+      }
+    }
+    // 2) 拡張コンバージョン用：メール・電話をサンクス到達までセッションに一時保存
+    var mailEl = f.querySelector('input[type="email"]');
+    var telEl = f.querySelector('input[type="tel"]');
+    var ud = {};
+    var mail = mailEl ? String(mailEl.value || '').trim().toLowerCase() : '';
+    if (mail && mail.indexOf('@') > 0) ud.email = mail;
+    var tel = telEl ? normPhone(telEl.value) : '';
+    if (tel) ud.phone_number = tel;
+    try {
+      if (ud.email || ud.phone_number) window.sessionStorage.setItem(UD_STORE, JSON.stringify(ud));
+    } catch (err) {}
+  }, true);
   function ga4(name, params) {
     if (CFG.GA4_ID) gtag('event', name, params || {});
   }
@@ -74,6 +158,14 @@
   if (/^\/thanks(\.html)?\/?$/.test(location.pathname)) {
     meta('Lead', { content_name: 'contact_form' });
     ga4('generate_lead', { method: 'contact_form' });
+    // 拡張コンバージョン（リード）：送信時に保存した連絡先をCVと一緒に渡す（gtagが自動でハッシュ化）
+    try {
+      var udRaw = window.sessionStorage.getItem(UD_STORE);
+      if (udRaw) {
+        gtag('set', 'user_data', JSON.parse(udRaw));
+        window.sessionStorage.removeItem(UD_STORE);
+      }
+    } catch (err) {}
     awConv(CFG.AW_LABEL_LEAD);
   }
 
