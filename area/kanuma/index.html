@@ -222,6 +222,24 @@ a{color:inherit;text-decoration:none}
 .voice p{font-size:14px;color:var(--ink2);line-height:1.85}
 .voice .who{margin-top:16px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em}
 .voice-note{text-align:center;margin-top:30px;font-size:13px;color:var(--muted)}
+/* Googleクチコミ（実際の投稿キャプチャ） */
+.gr-board{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.06);overflow:hidden}
+.gr-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.gr-head .gr-sum{display:block;max-width:360px;flex:1 1 260px}
+.gr-head .gr-sum img{width:100%;height:auto;display:block}
+.gr-badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+.gr-badge .g{font-weight:900;font-size:14px;letter-spacing:-.02em}
+.gr-badge .g b:nth-child(1){color:#4285F4}.gr-badge .g b:nth-child(2){color:#EA4335}.gr-badge .g b:nth-child(3){color:#FBBC05}.gr-badge .g b:nth-child(4){color:#4285F4}.gr-badge .g b:nth-child(5){color:#34A853}.gr-badge .g b:nth-child(6){color:#EA4335}
+.gr-lead{padding:16px 22px 0;font-size:14px;color:var(--ink2);line-height:1.8}
+.gr-lead strong{color:var(--ink)}
+.gr-list{columns:2 320px;column-gap:14px;padding:16px 22px 22px}
+.gr-item{margin:0 0 14px;break-inside:avoid;max-width:400px;border:1px solid var(--line);border-radius:8px;padding:14px 14px 10px;background:#fff;position:relative}
+.gr-item img{width:100%;height:auto;display:block}
+.gr-item figcaption{margin-top:6px;font-size:11px;color:var(--muted);text-align:right}
+.gr-foot{display:flex;justify-content:center;padding:0 22px 22px}
+.gr-foot a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:11px 22px;text-decoration:none;background:var(--card)}
+.gr-foot a:hover{border-color:var(--gold)}
+@media (max-width:760px){.gr-list{padding:14px}.gr-item{max-width:none}.gr-head{padding:14px}.gr-lead{padding:14px 14px 0}}
 
 /* ============ NOTE (読みもの) ============ */
 .column{background:var(--paper2)}
@@ -636,8 +654,21 @@ a:focus-visible,button:focus-visible,.btn:focus-visible{outline:3px solid var(--
       <h2 class="sec-title disp">「また、お願いしたい。」</h2>
       <svg class="brush" aria-hidden="true"><use href="#brush"/></svg>
     </div>
-    <div class="voice-grid"><blockquote class="voice reveal"><div class="q">“</div><p>モルタルのひび割れが心配でしたが、玄関フェンスまでまとめてきれいにしてもらえました。</p><div class="who">― A.W様（60代）／鹿沼市</div></blockquote><blockquote class="voice reveal"><div class="q">“</div><p>色々な業者で見積もりを取りましたが、値段も仕上がりも大変満足です。お人柄も良く、気持ちの良い取引をさせてもらいました。</p><div class="who">― 栃木県内／紹介のお客様</div></blockquote><blockquote class="voice reveal"><div class="q">“</div><p>時期や費用、色合いまで親身に相談に乗っていただき、素敵な外壁になりました。また何かあればお願いしたいです。</p><div class="who">― 屋根・外壁塗装のお客様</div></blockquote></div>
-    <p class="voice-note">Googleのクチコミにも、多数の評価をいただいています。</p>
+    <!-- Googleクチコミの実際の投稿（キャプチャ画像）。評価・件数は手動更新（2026/12時点 5.0／9件） -->
+    <div class="gr-board">
+      <div class="gr-head">
+        <a class="gr-sum" href="https://search.google.com/local/reviews?placeid=ChIJvdFecZV1H2ARuenhHKnupU8" target="_blank" rel="noopener"><img src="/images/greview-summary.png" alt="Googleクチコミ 評価5.0・9件" width="760" height="239" loading="lazy" decoding="async"></a>
+        <span class="gr-badge"><span class="g"><b>G</b><b>o</b><b>o</b><b>g</b><b>l</b><b>e</b></span> の実際のクチコミ・原文のまま</span>
+      </div>
+      <p class="gr-lead">日光市から通う夫婦2人の塗装店に、<strong>仕上がりと対応</strong>で評価をいただいています。Googleマップに投稿された実際のクチコミを、そのまま掲載しています。</p>
+      <div class="gr-list">
+        <figure class="gr-item reveal"><img src="/images/greview-m04.png" alt="Googleクチコミ：色味やツヤのバランスが美しく、ムラのない均一な仕上がり" width="738" height="800" loading="lazy" decoding="async"><figcaption>仕上がり・対応について（冒頭を掲載）</figcaption></figure>
+        <figure class="gr-item reveal"><img src="/images/greview-m01.png" alt="Googleクチコミ：色々な業者へ見積もりを取り、値段も仕上がりも大変満足" width="738" height="577" loading="lazy" decoding="async"><figcaption>他社と見積もりを比べたお客様</figcaption></figure>
+        <figure class="gr-item reveal"><img src="/images/greview-m03.png" alt="Googleクチコミ：丁寧に対応して下さり、また何かあればお願いしたいです" width="738" height="497" loading="lazy" decoding="async"><figcaption>屋根・外壁塗装のお客様</figcaption></figure>
+        <figure class="gr-item reveal"><img src="/images/greview-m05.png" alt="Googleクチコミ：正直、ここまで仕上がりが良いとは思っていませんでした" width="738" height="605" loading="lazy" decoding="async"><figcaption>仕上がりについて（冒頭を掲載）</figcaption></figure>
+      </div>
+      <div class="gr-foot"><a href="https://search.google.com/local/reviews?placeid=ChIJvdFecZV1H2ARuenhHKnupU8" target="_blank" rel="noopener">Googleで9件すべてのクチコミを読む →</a></div>
+    </div>
   </div>
 </section>
 <section class="section tight" id="area" style="background:var(--paper2)">
