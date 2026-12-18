@@ -6,6 +6,7 @@
    イベント設計（HYUMA標準）
      PageView          … 全ページ到達
      InitiateCheckout  … フォームへのCTAタップ（マイクロCV）
+     form_view         … 見積もりセクション(#contact)が画面に入った時点（Google広告のメインCV）
      Contact           … 電話タップ / LINEタップ
      Lead              … /thanks.html 到達（本命CV・この1本のみ）
 
@@ -22,6 +23,7 @@
     AW_LABEL_LEAD: '3oT3CIGf77sdEJ2x_uhD',  // Google広告CV：問い合わせフォーム送信（サンクス到達）
     AW_LABEL_TEL: 'zXIgCISf77sdEJ2x_uhD',   // Google広告CV：電話番号タップ
     AW_LABEL_LINE: 'UtYwCIef77sdEJ2x_uhD',  // Google広告CV：LINEボタンタップ
+    AW_LABEL_FORM_VIEW: 'osglCLrhqs8dEJ2x_uhD', // Google広告CV：フォーム表示（見積もりセクション到達）＝マイクロCV
     META_PIXEL: '1685592229128625',  // Metaピクセル（YSK塗装）
     CLARITY_ID: ''                   // Microsoft Clarity（例 'abcdefghij'）。空なら読み込まない
   };
@@ -168,6 +170,37 @@
     } catch (err) {}
     awConv(CFG.AW_LABEL_LEAD);
   }
+
+  /* ---------- マイクロCV：フォーム表示（見積もりセクション #contact が画面に入った時点） ----------
+     1ページ1回のみ。#contact の上端が画面に入った時点で発火する。
+     見積もりページ（/aimitsumori/）のようにフォームが最初から見えているページでは表示直後に発火する。 */
+  (function formView() {
+    var fired = false;
+    function fire() {
+      if (fired) return; fired = true;
+      ga4('form_view', { page_path: location.pathname });
+      awConv(CFG.AW_LABEL_FORM_VIEW);
+    }
+    function start() {
+      var sec = document.getElementById('contact');
+      if (!sec) return;
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (ents) {
+          ents.forEach(function (en) { if (en.isIntersecting) { fire(); io.disconnect(); } });
+        }, { threshold: 0 });
+        io.observe(sec);
+      } else {
+        var onScroll = function () {
+          var r = sec.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) { fire(); window.removeEventListener('scroll', onScroll); }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
 
   /* ---------- クリック計測：電話 / LINE / フォームCTA ---------- */
   document.addEventListener('click', function (e) {
